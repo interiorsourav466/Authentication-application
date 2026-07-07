@@ -8,22 +8,23 @@ import AuthLayout from "../components/AuthLayout";
 function Register() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
+ const [form, setForm] = useState({
+
     first_name: "",
     last_name: "",
     email: "",
     dob: "",
     gender: "",
-    role: "user",
     password: "",
     confirm_password: "",
-  });
+
+});
 
   const submit = async (e) => {
     e.preventDefault();
 
     try {
-      const res = await api.post("/register", form);
+      const res = await api.post("/register/", form);
 
       localStorage.setItem("pendingEmail", form.email);
 
@@ -131,7 +132,7 @@ px-4
 "
             onChange={(e) => setForm({ ...form, gender: e.target.value })}
           >
-            <option>Select Gender</option>
+            <option value="">Select Gender</option>
 
             <option value="M">Male</option>
 
@@ -188,6 +189,7 @@ px-4
         />
 
         <button
+          type="submit"
           className=" h-9 w-full rounded-xl bg-[#d40070] text-white font-bold shadow-lg cursor-pointer "
         >
           Create Account
@@ -203,7 +205,7 @@ px-4
 
         <button
           type="button"
-        className="
+          className="
 h-9
 w-full
 border
@@ -225,7 +227,10 @@ font-semibold
 
         <p className="text-center text-xs">
           Already have an account?
-          <Link to="/login" className="text-green-500 font-bold ml-1 cursor-pointer">
+          <Link
+            to="/login"
+            className="text-green-500 font-bold ml-1 cursor-pointer"
+          >
             Login
           </Link>
         </p>
